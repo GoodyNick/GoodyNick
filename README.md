@@ -26,7 +26,7 @@ Translating statistical mechanics, complex network topology, and deep learning i
 - **Focus:** Automated multi-metric ingestion pipeline, fee-to-TVL capital velocity modeling, and empirical disconnect analysis between protocol revenue generation and secondary token repricing.
 
 #### 3. Algorithmic Trading & Predictive Machine Learning
-- **Repository:** [`Freqai-LSTM-Strategy`](https://github.com/GoodyNick/Freqai-LSTM-Strategy)
+- **Repository:** [`Freqai-LSTM-Strategy`](https://github.com/GoodyNick/freqai-custom-models)
 - **Stack:** Python, PyTorch, Freqtrade / FreqAI, GPL-3.0
 - **Focus:** Deep learning time-series trend forecasting, custom feature scaling, regime filtering, and live algorithmic execution architecture.
 
