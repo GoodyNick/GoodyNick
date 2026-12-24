@@ -1,4 +1,4 @@
-# Abdorreza Goodarzinick
+# Aram Goodarzinick
 
 **Computational physicist building measurement systems for on-chain markets.**
 I rebuild what a strategy actually did — fee income, divergence loss, gas and
