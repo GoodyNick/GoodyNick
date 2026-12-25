@@ -12,30 +12,33 @@ transaction costs, separately — and report the result even when it is negative
 ## Flagship — does concentrated liquidity beat holding?
 
 **[dex-lp-research](https://github.com/GoodyNick/dex-lp-research)** ·
-[one-page PDF](https://github.com/GoodyNick/dex-lp-research/blob/main/docs/E00_onepager.pdf)
+[one-page PDF](https://github.com/GoodyNick/dex-lp-research/blob/main/docs/E00_onepager.pdf) ·
+[offers & pricing](https://github.com/GoodyNick/dex-lp-research/blob/main/docs/OFFERS.md)
 
 A 12-month study of a Uniswap v3 position on Base WETH/USDC 0.05%, with the
-pass/fail gate committed **before** the run. Result: **+4.21 pp over holding —
-below the gate, verdict NO.**
+pass/fail gate committed **before** the run. Result: **+0.85 pp over holding —
+below the gate, verdict NO** (corrected after catching the pool's mid-window
+protocol-fee switch; previously +4.21 pp gross of protocol fee).
 
 | line | $5,000 |
 |---|---|
-| gross fee income | +$1,053.16 |
+| LP-claimable fee income | +$885.08 |
 | impermanent loss | −$840.39 |
 | gas | −$0.04 |
 | rebalance swap cost | −$2.19 |
-| **excess over HODL** | **+$210.55 (+4.21 pp)** |
+| **excess over HODL** | **+$42.46 (+0.85 pp)** |
 
-The interesting part is not the sign. The five best days carry **165%** of the
-total excess, so the rest of the year is negative; the 90% bootstrap CI
-(−9.6 to +16.2 pp) contains zero. A positive number that depends on five
-volatile days is not an edge.
+Only **1 of 3** four-month blocks is positive, and concentration fails
+(top-5 share ≈100% of excess). At $50,000 capital, excess falls to **+0.51 pp**.
+An effect that small and concentrated is not an edge.
 
 The claim is only worth something because the arithmetic is checkable:
 
 - fee accrual reproduces **12 of 12** real positions' on-chain `Collect` amounts
-  within 0.5%, after finding and fixing a tick-boundary bug that understated one
-  side;
+  within 0.5% on a from-deployment snapshot, and **20 of 20** within 0.5% in
+  the final 30 days of the E00 window (`slot0.feeProtocol = 0x44` modelled end
+  to end — catching that mismatch is what exposed the mid-window fee switch at
+  block 43,005,493);
 - entry tick state is read from archive `eth_call`, and the prefix sum of
   `liquidityNet` equals `slot0.liquidity` **exactly**;
 - 10.58M swaps and 1.82M state events, 280 contiguous parts, no gaps;
@@ -105,13 +108,15 @@ reading a smart contract's event logs and a correlation matrix.
 
 ## Available for
 
-- **LP net-return audits** — a pool, a program, or a vault, decomposed and
-  compared against holding, with the gate agreed before I start.
+- **LP net-return audits** — single-pool pre-commitment study (**$250–$500**,
+  48h) or full incentive-program audit (**$1,500–$3,000**, 1–2 weeks), plus
+  optional monthly monitoring retainer (**$500–$1,500/mo**).
 - **Strategy validation** — reproduce a claimed backtest, find the lookahead,
-  quantify the cost drag, issue pass/fail.
+  quantify the cost drag, issue PASS/CONDITIONAL/FAIL (**$300–$800**, 3–5 days).
 - **On-chain data pipelines** — event ingestion, point-in-time state
   reconstruction, reproducible research infrastructure.
 
+Full scope: [OFFERS.md](https://github.com/GoodyNick/dex-lp-research/blob/main/docs/OFFERS.md).
 Paid in USDC on-chain or escrowed. Reach me on
 [Telegram](https://t.me/GoodyNick) or by
 [email](mailto:a.goodarzinick@gmail.com).
